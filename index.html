@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anuncios Parroquiales - San Lucas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .view { display: none; }
+        .view.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <header class="bg-blue-700 text-white shadow-lg p-6 mb-6">
+        <h1 class="text-3xl font-bold text-center">Cartelera Parroquial</h1>
+        <p class="text-center text-blue-100 mt-2">Información para nuestra comunidad</p>
+    </header>
+
+    <nav class="flex justify-center space-x-4 mb-8 px-4">
+        <button id="showAnunciosBtn" class="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold shadow hover:bg-blue-700 transition">
+            📢 Ver Anuncios
+        </button>
+        <button id="showAdminBtn" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-full font-semibold hover:bg-gray-300 transition">
+            ⚙️ Gestionar
+        </button>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 pb-20">
+        
+        <section id="anunciosView" class="view active">
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm mb-6 grid grid-cols-1 md:grid-cols-4 gap-4 border border-gray-100">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Público</label>
+                    <select id="filterPublico" class="w-full p-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="Todos">Todos</option>
+                        <option value="Todo Público">Todo Público</option>
+                        <option value="Jóvenes">Jóvenes</option>
+                        <option value="Ancianos">Hermanos Mayores</option>
+                        <option value="Niños">Niños (Catequesis)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Desde</label>
+                    <input type="date" id="filterFechaInicio" class="w-full p-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Hasta</label>
+                    <input type="date" id="filterFechaFin" class="w-full p-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Lugar</label>
+                    <input type="text" id="filterLugar" placeholder="Buscar lugar..." class="w-full p-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="anunciosContainer">
+                <div class="animate-pulse text-center p-10 text-gray-500">
+                    Cargando anuncios con amor...
+                </div>
+            </div>
+        </section>
+    </main> 
+    <section id="adminView" class="view">
+        <div id="loginSection" class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 max-w-md mx-auto">
+            <h2 class="text-2xl font-bold mb-6 text-blue-800 text-center">Acceso Administrativo</h2>
+            <div class="space-y-4">
+                <input type="text" id="userLogin" placeholder="Usuario" class="w-full p-3 border rounded-lg outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="password" id="passLogin" placeholder="Contraseña" class="w-full p-3 border rounded-lg outline-none focus:ring-2 focus:ring-blue-500">
+                <button id="btnLogin" class="w-full bg-blue-700 text-white py-3 rounded-xl font-bold hover:bg-blue-800 transition">Entrar</button>
+            </div>
+        </div>
+
+        <div id="adminPanel" class="hidden bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+            <div class="flex justify-between items-center mb-6 border-b pb-2">
+                <h2 class="text-2xl font-bold text-blue-800">Publicar Nuevo Aviso</h2>
+                <div class="text-right">
+                    <p id="userNameDisplay" class="text-sm font-bold text-gray-700"></p>
+                    <p id="userCargoDisplay" class="text-xs text-gray-500"></p>
+                </div>
+            </div>
+            <form id="announcementForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-gray-700">Título del Anuncio:</label>
+                        <input type="text" id="titulo" placeholder="Ej: Gran Rifa Parroquial" 
+                            class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1 text-gray-700">¿Cuándo será?</label>
+                            <input type="datetime-local" id="fechaHora" 
+                                class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1 text-gray-700">¿Dónde será?</label>
+                            <input type="text" id="lugar" placeholder="Ej: Salón Parroquial" 
+                                class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1 text-gray-700">Dirigido a:</label>
+                            <select id="publico" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                                <option value="Todo Público">Todo Público</option>
+                                <option value="Jóvenes">Jóvenes</option>
+                                <option value="Ancianos">Hermanos Mayores</option>
+                                <option value="Niños">Niños (Catequesis)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1 text-gray-700">Costo / Ofrenda:</label>
+                            <input type="text" id="costo" placeholder="Ej: Gratuito o Q. 25.00" 
+                                class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-gray-700">Detalles adicionales:</label>
+                        <textarea id="descripcion" rows="3" placeholder="Escribe más información aquí..." 
+                            class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                    </div>
+
+                    <div class="bg-blue-50 p-4 rounded-xl border-2 border-dashed border-blue-200">
+                        <label class="block text-sm font-bold mb-2 text-blue-800 text-center">Afiche o Foto del Anuncio:</label>
+                        <input type="file" id="fotoAnuncio" accept="image/*" class="hidden">
+                        <label for="fotoAnuncio" class="block bg-white text-blue-600 text-center py-2 px-4 rounded-lg border border-blue-600 cursor-pointer hover:bg-blue-600 hover:text-white transition font-semibold">
+                            📷 Seleccionar Imagen
+                        </label>
+                        <span id="fileName" class="block text-center text-xs mt-2 text-gray-500 italic"></span>
+                        <div id="preview" class="mt-4 flex justify-center"></div>
+                    </div>
+
+                    <div class="flex flex-col space-y-3 pt-4">
+                        <button type="submit" id="enviarBtn" disabled 
+                            class="w-full bg-green-600 text-white py-4 rounded-xl font-bold text-lg shadow-lg hover:bg-green-700 disabled:bg-gray-400 transition">
+                            Publicar Anuncio
+                        </button>
+                        <button type="button" id="limpiarBtn" class="text-gray-500 text-sm font-medium hover:underline">
+                            Borrar todo y empezar de nuevo
+                        </button>
+                    </div>
+                </form>
+        </div>
+    </section>
+
+    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center p-4">
+        <span class="absolute top-5 right-5 text-white text-4xl cursor-pointer" id="closeModal">&times;</span>
+        <img id="modalImg" class="max-w-full max-height-full rounded-lg shadow-2xl">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
